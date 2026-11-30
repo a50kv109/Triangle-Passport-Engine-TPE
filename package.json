@@ -1,8 +1,8 @@
 {
-  "name": "pythagoras-circles-canon-geometry-lab",
+  "name": "triangle-passport-engine",
   "private": true,
-  "version": "1.2.0",
-  "description": "Canonical interactive mathematical and geometric research laboratory exploring the Pythagorean theorem, incircle and Thales circles, incenter partition, and parametric spectral analysis.",
+  "version": "1.1.0",
+  "description": "Autonomous deterministic geometry reconstruction, canonical construction, verification, and passportization engine for right-angled triangles with inscribed circles.",
   "license": "MIT",
   "author": "Andrey Artsybashev",
   "type": "module",
