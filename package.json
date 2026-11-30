@@ -1,0 +1,39 @@
+{
+  "name": "pythagoras-circles-canon-geometry-lab",
+  "private": true,
+  "version": "1.2.0",
+  "description": "Canonical interactive mathematical and geometric research laboratory exploring the Pythagorean theorem, incircle and Thales circles, incenter partition, and parametric spectral analysis.",
+  "license": "MIT",
+  "author": "Andrey Artsybashev",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port=3000 --host=0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist server.js",
+    "lint": "tsc --noEmit",
+    "test:tgp": "tsx src/tests/tgp/tgp1.test.ts",
+    "test:tpe": "tsx src/tests/tpe/tpe.test.ts",
+    "test": "tsx src/tests/geometry.test.ts && tsx src/tests/incenterPartition.test.ts && tsx src/tests/core/exactM1.test.ts && tsx src/tests/core/factorizationM2.test.ts && tsx src/tests/core/classificationM3.test.ts && tsx src/tests/core/spornFacetM4S1.test.ts && tsx src/tests/core/berggrenFacetM4S2.test.ts && tsx src/tests/core/classProfileFacetM4S3.test.ts && tsx src/tests/core/classPassportM5S1.test.ts && tsx src/tests/core/classMatrixM5S2.test.ts && tsx src/tests/core/rangeCatalogM5S3.test.ts && tsx src/tests/tgp/tgp1.test.ts && tsx src/tests/tpe/tpe.test.ts"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/katex": "^0.16.8",
+    "@vitejs/plugin-react": "^6.1.1",
+    "katex": "^0.19.1",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1",
+    "vite": "^8.3.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "autoprefixer": "^10.4.21",
+    "esbuild": "^0.25.0",
+    "tailwindcss": "^4.3.3",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
+  }
+}
