@@ -52,6 +52,28 @@ export function tryParseExactBigInt(value: unknown): bigint | null {
   return null;
 }
 
+export interface ExactRationalParsed {
+  readonly numerator: bigint;
+  readonly denominator: bigint;
+  readonly raw: string;
+  readonly approx: number;
+}
+
+const RATIONAL_STR_RE = /^(-?[0-9]+)\s*\/\s*([1-9][0-9]*)$/;
+
+export function tryParseExactRationalString(value: unknown): ExactRationalParsed | null {
+  if (typeof value !== 'string') return null;
+  const trimmed = value.trim();
+  const match = RATIONAL_STR_RE.exec(trimmed);
+  if (!match) return null;
+  const numerator = BigInt(match[1]);
+  const denominator = BigInt(match[2]);
+  if (denominator <= 0n) return null;
+  const approx = Number(numerator) / Number(denominator);
+  if (!Number.isFinite(approx)) return null;
+  return { numerator, denominator, raw: `${numerator.toString()}/${denominator.toString()}`, approx };
+}
+
 export function tryParseFloatValue(value: unknown): number | null {
   if (typeof value === 'bigint') {
     return Number(value);
@@ -62,6 +84,10 @@ export function tryParseFloatValue(value: unknown): number | null {
   if (typeof value === 'string') {
     const trimmed = value.trim();
     if (trimmed.length === 0) return null;
+    const rational = tryParseExactRationalString(trimmed);
+    if (rational !== null) {
+      return rational.approx;
+    }
     const n = Number(trimmed);
     return Number.isFinite(n) ? n : null;
   }

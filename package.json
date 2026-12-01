@@ -14,7 +14,7 @@
     "lint": "tsc --noEmit",
     "test:tgp": "tsx src/tests/tgp/tgp1.test.ts",
     "test:tpe": "tsx src/tests/tpe/tpe.test.ts",
-    "test": "tsx src/tests/geometry.test.ts && tsx src/tests/incenterPartition.test.ts && tsx src/tests/core/exactM1.test.ts && tsx src/tests/core/factorizationM2.test.ts && tsx src/tests/core/classificationM3.test.ts && tsx src/tests/core/spornFacetM4S1.test.ts && tsx src/tests/core/berggrenFacetM4S2.test.ts && tsx src/tests/core/classProfileFacetM4S3.test.ts && tsx src/tests/core/classPassportM5S1.test.ts && tsx src/tests/core/classMatrixM5S2.test.ts && tsx src/tests/core/rangeCatalogM5S3.test.ts && tsx src/tests/tgp/tgp1.test.ts && tsx src/tests/tpe/tpe.test.ts"
+    "test": "tsx src/tests/geometry.test.ts && tsx src/tests/incenterPartition.test.ts && tsx src/tests/core/exactM1.test.ts && tsx src/tests/core/factorizationM2.test.ts && tsx src/tests/core/classificationM3.test.ts && tsx src/tests/core/spornFacetM4S1.test.ts && tsx src/tests/core/berggrenFacetM4S2.test.ts && tsx src/tests/core/classProfileFacetM4S3.test.ts && tsx src/tests/core/classPassportM5S1.test.ts && tsx src/tests/core/classMatrixM5S2.test.ts && tsx src/tests/core/rangeCatalogM5S3.test.ts && tsx src/tests/tgp/tgp1.test.ts && tsx src/tests/tpe/tpe.test.ts && tsx src/tests/adaptiveGrid.test.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

@@ -1,109 +1,58 @@
-# User Guide — Four-Circles Pythagorean Geometry Lab
+# User Guide — Triangle Passport Engine (TPE) v1.1.0
 
-This practical guide explains how to launch, operate, and interpret the **Four-Circles Pythagorean Geometry Lab**.
+This practical guide explains how to launch, operate, and inspect **Triangle Passport Engine (TPE) v1.1.0**.
 
 ---
 
 ## 1. Launching the Application
 
-1. Install dependencies (first time only):
+1. Install dependencies from the reproducible lockfile (requires Node.js 20+ and Bun):
    ```bash
-   bun install --frozen-lockfile   # or: npm install
+   bun install --frozen-lockfile
    ```
 2. Start the development server:
    ```bash
-   npm run dev
+   bun run dev   # or: npm run dev
    ```
 3. Open `http://localhost:3000` in your browser.
-   *(Default view opens on **01. Four Circles** with the classic Egyptian triangle $a = 4,\; b = 3,\; c = 5,\; r = 1$.)*
+   *(Default view opens on **`01. Constructor`** with the classic right triangle $A = 3,\; B = 4,\; C = 5,\; r = 1$.)*
 
 ---
 
-## 2. Changing Triangle Parameters
+## 2. Standalone Workspace Sections (7 Modules)
 
-You can adjust the legs $a$ (vertical $OA$) and $b$ (horizontal $OB$) in four synchronized ways:
+Use the top navigation bar in `TpeWorkspace` (`RU / UK / EN` language switch available in header) to navigate across all 7 modules:
 
-1. **Direct Manipulation on the Canvas:** Drag purple vertex **$A$** vertically along the $Y$-axis or vertex **$B$** horizontally along the $X$-axis. Drag anywhere on the empty grid to pan; use the mouse wheel or `+` / `-` buttons to zoom.
-2. **Sliders & Numeric Inputs (`ControlsPanel`):** Use the sliders (`0.5` to `12.0`) or type exact numbers (`0.2` to `15.0`) into the `Катет a` and `Катет b` fields.
-3. **Control Triangle Presets:** Click any benchmark preset button such as `(3, 4, 5)`, `(5, 12, 13)`, `(4, 4, 4√2)`, `(1, 10, √101)`, `(10, 1, √101)`, or `(8, 15, 17)`.
-4. **Continuous Sweep:** Click **«Плавное изменение (a, b)»** to animate proportions continuously (`0.5x`, `1x`, `2x` speed), or click **«Сброс (3-4-5)»** to restore $(4, 3)$.
-
----
-
-## 3. Inspecting the Four Circles & Identity
-
-Use the top navigation tabs to switch focus:
-
-- **`01. Четыре круга` (`01. Four Circles`):** Full geometric construction showing $\triangle OAB$, squares $Q_a, Q_b, Q_c$, circles $K_a$ (blue), $K_b$ (emerald), $K_c$ (rose), $K_i$ (amber), optional dashed violet Thales circumcircle $K_o$, and the $K_c$ vs. $K_o$ comparison table.
-- **`02. Тождество √K` (`02. √K Identity`):** Displays the algebraic proof of $\sqrt{K_a} + \sqrt{K_b} = \sqrt{K_c} + \sqrt{K_i}$ alongside live LHS, RHS, and residual values.
-- **`03. Вписанный круг Kᵢ` (`03. Incircle Kᵢ`):** Dims exterior squares to highlight the incircle $K_i$, its center $I(r, r)$, and tangency points $T_a, T_b, T_c$.
-- **`05. Окружность Фалеса Kₒ` (`05. Thales Circle Kₒ`):** Focuses on the circumscribed Thales circle $K_o$ around $\triangle OAB$, showing $D_o = c$, $R_o = c/2$, $K_o = \pi c^2/4$, $L_o = \pi c$, vertex equidistance ($|O_o-A| = |O_o-B| = |O_o-O|$), $\angle AOB = 90^\circ$, 3-center comparison ($I$ vs. $O_o$ vs. $O_c$), and $K_c$ vs. $K_o$.
-
-**Canvas Toolbar Controls:**
-- **Layer Filters:** `Все` (All), `△ и Kᵢ`, `Квадраты Q`, `Круги K_a,b,c`, `4 круга`, `Фалес K_o`, `5 кругов`.
-- **Visual Toggles:** `K_o` (show/hide Thales circumcircle), `Сетка` (Grid), `Подписи` (Labels), `Центры` (Centers), `Радиусы` (Radii), `Углы` (Angles).
-- **Hover Inspection:** Move the pointer over any circle (including the perimeter ring of $K_o$), square, side, or vertex to read its exact coordinates and formula in the bottom-right canvas tooltip.
+1. **`01. Constructor` (`01. Построение`)** — Connected 3-zone workspace linking the interactive SVG canvas (`TpeCanonicalBoard`), Parameter Table & Sliders, Family Explorer, and live `TGP 1.0 / TPE 1.1` Passport summary.
+2. **`02. Canonical Geometry` (`02. Геометрия`)** — Expanded multi-layer canvas comparing `CANONICAL_OPPOSITE_SIDE_V1` coordinates (`C=(0,0), A=(0,B), B=(A,0)`) against active world-frame coordinates, incircle $K_i$, touch points $T_a, T_b, T_c$, and tangency residuals.
+3. **`03. Passport` (`03. Паспорт`)** — Complete JSON inspector for both `TGP 1.0` and `TPE 1.1` passports, copy/download `.json`, and side-by-side passport comparison (`compareTrianglePassports`).
+4. **`04. M1–M5 Classification` (`04. Классификация`)** — Strict read-only `APPLICABLE` / `NOT_APPLICABLE` guard displaying Euclid parameters $(m,n,u,v)$, `classId`, `tripleId`, and primitivity status when exact integer Pythagorean invariants hold.
+5. **`05. Radius Search` (`05. Поиск по радиусу`)** — Incircle-First reconstruction exploring $B = \frac{2r(A - r)}{A - 2r}$ ($A > 2r$) and $xy = 2r^2$ with optional `integerOnly` and `primitiveOnly` filters; click any result row to load it into the constructor.
+6. **`06. Verification` (`06. Верификация`)** — Full invariant checklist (`TPE-VAL-01..10`) showing pass/fail status and exact verification details.
+7. **`07. Documentation` (`07. Документация`)** — Quick reference index pointing to repository architecture, solver, API, and audit documents.
 
 ---
 
-## 4. Using the Parametric Function Graph (`04. Спектральный анализ`)
+## 3. Reconstructing Triangles & Handling Units / Rationals
 
-Click **`04. Спектральный анализ`** (`04. Spectral Analysis`) in the top bar to open the interactive parametric plotting panel.
-
-### 4.1 Switching Between Analysis Modes
-Select one of the five tabs at the top of the panel:
-1. **Площади (Areas):** Plots normalized circle areas $K_x(t) / K_c(t)$ (with optional **`+ K_o`** overlay at $K_o/K_c = 1$).
-2. **Периметры (Perimeters):** Plots normalized circumferences $P_x(t) / P_c(t)$ where $P = 2\pi R = \pi D$ (optional **`+ K_o`** at $L_o/L_c = 1$).
-3. **Радиусы / Диаметры (Radii / Diameters):** Plots $R_x(t) / R_c(t)$ or $D_x(t) / D_c(t)$ with a **`Радиусы (R)` / `Диаметры (D)`** toggle (optional **`+ K_o`** shows $R_o/c = 0.5$ or $D_o/c = 1$).
-4. **Рост K_o(t) (Abs. Growth K_o(t)):** Plots unnormalized unit-leg ($a = 1, b = t$) monotonic curves $R_o^*(t), D_o^*(t), L_o^*(t), K_o^*(t)$ with dynamic Y-axis scaling and live pointer scrubbing.
-5. **Масштаб λ (Scale λ):** Visualizes the two-parameter Homogeneity Law over $\lambda \in [0.2, 2.5]$ at constant aspect ratio $t = b/a$. Plots linear growth $D_o, R_o, L_o \sim \lambda^1$ (dashed) alongside quadratic area growth $K_o, K_i \sim \lambda^2$ (solid), with reference buttons ($\lambda = 0.5, 1.0, 1.5, 2.0$) and a live degree-of-homogeneity verification table.
-
-### 4.2 Interacting with the Cartesian Graph
-- **Direct Scrubbing:** Click or drag horizontally anywhere inside the Cartesian SVG plot (`cursor-crosshair`). The vertical pink cursor and the four colored dots move along the curves while simultaneously updating $t = b/a$, the triangle $(a, b)$ on the geometry board, and all numeric tables.
-- **Axis Scale (`Лог. t` / `Линейн. t`):**
-  - **Logarithmic (`Лог. t`, default):** Centers the symmetry point $t = 1$ so reciprocal configurations ($t$ and $1/t$) appear symmetrically on the left and right.
-  - **Linear (`Линейн. t`):** Shows uniform spacing along $t$.
-- **Zoom & Reset:**
-  - Click the **Zoom In (`+`)** and **Zoom Out (`-`)** buttons to narrow or widen the $t$ interval around the current value.
-  - Click **`[0.1, 10]`** to reset the horizontal axis to the default range $0.1 \le t \le 10$.
-  - If the current triangle lies outside a zoomed range, click **«Включить в диапазон»** in the amber notice bar to auto-fit the view.
-- **Symmetry Controls:**
-  - Click **`t = 1 (Симметрия)`** to jump directly to the symmetric isosceles right triangle ($a = b$).
-  - Click **«Пройти через симметрию»** to sweep smoothly back and forth across $t = 1$ (click **«Пауза»** to stop).
-
-### 4.3 Reference Parameter Points
-Below the graph, click any of the five preset ratio cards:
-- `t = 0.1` · `t = 0.5` · `t = 1.0 (Симметрия)` · `t = 2.0` · `t = 10.0`
-
-Each card displays the exact precomputed normalized values for the active mode and highlights automatically when the active triangle matches that ratio.
+In **`01. Constructor`**, you can define a triangle using either:
+- **Parameter Table (`A, B, C, alpha, beta, r, S, P`):**
+  - Enter any consistent subset of parameters; toggle angle units (`deg` / `rad`) and provenance `lengthUnit` (`unit`, `mm`, `cm`, `m`).
+  - Supports integers (`3000`), decimals (`0.003`), and exact rational fractions (`355/113`). Rational strings preserve their raw notation in `inputProvenance` and canvas labels without unit auto-conversion.
+  - Status badges distinguish `Given`, `Computed`, `Dragged`, and `Conflict`. Contradictory inputs (e.g., `A=3, B=4, C=6`) never get silently rewritten; TPE displays `NO_SOLUTION` with one-click repair suggestions.
+- **2D Coordinates (`vertices`):** Switch to the **2D Coordinates** tab to reconstruct a triangle from arbitrary rotated, translated, or reflected 2D vertices `(Ax, Ay), (Bx, By), (Cx, Cy)` and toggle between **Canonical Frame** and **World Frame** on the board.
+- **Underdetermined Families (`MULTIPLE`):** Supplying only inradius `r` (or `r` + `C`) activates the Solution Family Explorer or branch selector.
 
 ---
 
-## 5. Interpreting Displayed Values
+## 4. Adaptive Coordinate System Controls (`TpeCanonicalBoard`)
 
-### Synchronized Current-Point Strip & Analytical Table
-- **Текущая точка:** Displays exact `t = b/a` and the four color-coded normalized ratios (`K_a/K_c`, `K_b/K_c`, `K_c/K_c = 1.0000`, `K_i/K_c` — or `P`, `R`, `D` equivalents).
-- **Geometry Summary Bar:** Shows `t = b/a`, legs `a` and `b`, hypotenuse `c`, and inradius `r` from the shared calculation state.
-- **Five-Circle Table:** Lists for each circle ($K_a, K_b, K_c, K_i, K_o$):
-  1. Normalized ratio to $K_c$ in the selected mode,
-  2. Area $K$ (square units),
-  3. Perimeter $P$ (linear units),
-  4. Radius $R$ and Diameter $D$ (linear units).
-- **Live (a, b) vs. Unit (1, t) vs. Invariant Ratio Table:** Directly contrasts the current triangle's dimensional $R_o, D_o, L_o, K_o$, unit-leg values $R_o^*, D_o^*, L_o^*, K_o^*$, and scale-invariant ratios ($R_o/c = 0.5$, $D_o/c = 1$, $L_o/L_c = 1$, $K_o/K_c = 1$).
-- **Долевое распределение (Collapsible):** Expands a secondary proportional bar comparison showing each core circle's percentage share of total area/perimeter.
+The SVG board automatically adapts to triangles spanning $10^{-4}$ to $10^{4}$+ units without changing underlying mathematical coordinates or passport digests:
 
-### Live Invariant Verification (`InvariantsPanel`)
-Below the analytical panel, all 17 mathematical invariants (grouped into **8 Core Four-Circle** and **9 Thales Circumcircle $K_o$** invariants) are checked continuously at tolerance $10^{-9}$, showing exact calculated vs. expected values and relative discrepancy $\Delta$.
-
----
-
-## 6. Exporting, Saving, and Comparing
-
-In the bottom toolbar (`BottomToolbar`):
-- **Отменить / Вернуть (`Ctrl+Z` / `Ctrl+Y`):** Step through recent `(a, b)` changes.
-- **Сохранить / Загрузить:** Save configurations in browser `localStorage` or export/import `.json` files.
-- **Снимок PNG / SVG:** Download a high-resolution PNG or vector SVG snapshot of the geometry board.
-- **Пошагово:** Animate layer-by-layer construction (`△ и Kᵢ` $\to$ `Квадраты Q` $\to$ `Круги K_a,b,c` $\to$ `Фалес K_o` $\to$ `5 кругов` $\to$ `Все`).
-- **Сравнить (Header):** Compare the current 5-circle configuration side-by-side with another configuration (including $R_o, K_o$ and violet dashed $K_o$ previews).
-- **Тесты 17/17 (Header):** Inspect all 5 control triangles (`17/17` invariants, $r$, and $R_o$) and load any of them onto the board.
-- **RU / UK / EN:** Switch the entire user interface (navigation, toolbar popovers, SVG hover tooltips, controls, analytical panels, invariant checkers, and modals) between Russian, Ukrainian, and English.
+- **AutoFit & Reset:** Clicking **AutoFit** (or changing parameters/layers while AutoFit is active) computes an isotropic 1:1 view scale centering the triangle, incircle $K_i$, touch points, and (when toggled on) Thales circumcircle $K_o$ cleanly inside the padded viewport.
+- **Zoom & Pan:** Scroll the mouse wheel (zooms around cursor) or click `+` / `-` buttons (zooms around center); drag empty canvas space to pan.
+- **Auto / Manual Grid Step:**
+  - **`Auto` (default):** Selects nice `{1, 2, 5} × 10^k` grid steps and suppresses overlapping tick labels automatically—even on narrow mobile viewports.
+  - **`Manual`:** Choose a preset nice step from the dropdown or type any custom positive step; `lineStride`/`labelStride` guards prevent SVG crowding when zooming far out.
+- **Direct Vertex Dragging:** In `CANONICAL_STANDARD` mode, drag vertex `A=(0, B)` along `+Y` or vertex `B=(A, 0)` along `+X` using scale-proportional snapping tailored to the active `gridStep`.
+- **Layer Toggles & Inspection:** Toggle `Grid`, `Labels`, `Angles α,β`, `Radius r`, `Partition I` ($S = S_A + S_B + S_C = pr$), and `Thales K_o`. Hover over any element to inspect live coordinates and formulas in the bottom HUD alongside active `Grid step` and `Scale (px/unit)`.

@@ -12,6 +12,8 @@ export type TriangleInputMode = 'SIDES' | 'VERTICES' | 'EXTERNAL' | 'PARTIAL';
 
 export type AngleUnit = 'deg' | 'rad';
 
+export type LengthUnit = 'unit' | 'mm' | 'cm' | 'm' | (string & {});
+
 export type SolverStatus =
   | 'UNIQUE'
   | 'MULTIPLE'
@@ -82,6 +84,7 @@ export interface PartialTriangleInput {
     absTol?: number;
     relTol?: number;
   };
+  lengthUnit?: LengthUnit;
   externalRef?: string;
   origin?: string;
 }
@@ -337,6 +340,7 @@ export interface TpeTrianglePassport {
     readonly reconstructedParameters: readonly string[];
     readonly units: {
       readonly angleUnit: AngleUnit;
+      readonly lengthUnit?: LengthUnit;
     };
     readonly origin: string;
   };

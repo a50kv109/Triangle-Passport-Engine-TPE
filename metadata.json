@@ -1,5 +1,5 @@
 {
-  "name": "Remix Лаборатория классификации троек",
-  "description": "Интерактивная геометрическая лаборатория: от теоремы Пифагора до авторской конструкции «Пифагоровы штаны» с исследованием асимметрии и геометрических инвариантов.",
+  "name": "Triangle Passport Engine (TPE)",
+  "description": "Autonomous deterministic geometric constructor, partial-parameter right-triangle solver, canonical incircle modeler (CANONICAL_OPPOSITE_SIDE_V1), and TGP 1.0 / TPE 1.1 passportization engine.",
   "requestFramePermissions": []
 }

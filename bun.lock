@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "pythagoras-circles-lab",
+      "name": "triangle-passport-engine",
       "dependencies": {
         "@tailwindcss/vite": "^4.3.3",
         "@types/katex": "^0.16.8",

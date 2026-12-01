@@ -202,11 +202,16 @@ export function createTrianglePassport(inputOrSolution: TriangleInput | Triangle
       });
     }
 
+    const lengthUnit =
+      'lengthUnit' in inputOrSolution && typeof inputOrSolution.lengthUnit === 'string' && inputOrSolution.lengthUnit.trim() !== ''
+        ? inputOrSolution.lengthUnit.trim()
+        : undefined;
+
     const inputProvenance: TpeTrianglePassport['inputProvenance'] = {
       rawInput,
       knownParameters: [...sol.knownParameters],
       reconstructedParameters: [...sol.reconstructedParameters],
-      units: { angleUnit },
+      units: lengthUnit ? { angleUnit, lengthUnit } : { angleUnit },
       origin: orientationNote ? `${sol.origin ?? 'TPE_SOLVER'} | ${orientationNote}` : (sol.origin ?? 'TPE_SOLVER'),
     };
 
